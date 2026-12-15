@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff">
+  <meta name="description" content="ROBLOX ADBLOCKER administration console.">
+  <title>Administration | ROBLOX ADBLOCKER</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png"><link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/js/config.js"></script><script defer src="../assets/js/site.js"></script><script type="module" src="../assets/js/admin.js"></script>
+</head>
+<body data-page="admin">
+<header class="site-header"><div class="container header-inner">
+  <a class="brand" data-route="home" href="../" aria-label="ROBLOX ADBLOCKER home"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 20 6v5c0 5-3.4 8.3-8 10-4.6-1.7-8-5-8-10V6l8-3Z"/><path d="m8.7 12 2.1 2.1 4.7-4.8"/></svg></span><span>ROBLOX ADBLOCKER</span></a>
+  <button class="mobile-menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+  <nav class="site-nav" aria-label="Main navigation"><a data-route="home" href="../">Home</a><a data-route="download" href="../download/">Download</a><a data-route="pricing" href="../pricing/">Pricing</a><a data-route="activate" href="../activate/">Activate</a><a data-route="account" href="../account/">Account</a></nav>
+</div></header>
+<main>
+  <section class="page-hero"><div class="container"><span class="eyebrow">Protected administration</span><h1>Administration.</h1><p>Access is granted by the account role stored in the private database. The website never trusts a role supplied by the browser.</p></div></section>
+  <section class="content-section"><div class="container">
+    <div id="admin-status" class="notice" role="status" aria-live="polite">Checking your account session…</div>
+    <section id="admin-signin" class="form-card spacer-top" hidden><h2>Sign in required</h2><p class="muted">Sign in to your ROBLOX ADBLOCKER account first. OWNER and ADMIN accounts can open this page.</p><a class="button button-primary" href="../account/">Go to account sign in</a></section>
+    <section id="admin-denied" class="form-card spacer-top" hidden><h2>Administration access denied</h2><p id="admin-denied-text" class="muted">Your account does not have administration permissions.</p><a class="button button-secondary" href="../account/">Back to account</a></section>
+    <section id="admin-dashboard" hidden>
+      <div class="form-card spacer-top" style="max-width:none">
+        <div class="admin-heading-row"><div><span class="eyebrow">Signed in</span><h2 id="admin-current-user" style="margin:12px 0 5px">Account</h2><p class="muted" id="admin-current-email"></p></div><span id="admin-current-role" class="role-badge">USER</span></div>
+        <div class="role-description-grid">
+          <div class="role-description"><span class="role-badge role-owner">OWNER</span><p>Full administration. Can promote or demote ADMIN and USER accounts. The OWNER role is protected.</p></div>
+          <div class="role-description"><span class="role-badge role-admin">ADMIN</span><p>Can open the administration console and view account records. Cannot change roles.</p></div>
+          <div class="role-description"><span class="role-badge role-user">USER</span><p>Standard website and future desktop-app account. No administration access.</p></div>
+        </div>
+      </div>
+      <section class="form-card spacer-top" style="max-width:none">
+        <div class="admin-heading-row"><div><h2 style="margin:0">Account management</h2><p class="muted" style="font-size:13px;margin:6px 0 0">Showing up to 200 registered profiles. User IDs are shown instead of private email addresses.</p></div><button id="refresh-users" type="button" class="button button-secondary button-small">Refresh</button></div>
+        <p id="role-action-message" class="form-message" hidden aria-live="polite"></p>
+        <div class="table-wrap"><table><thead><tr><th>Username</th><th>User ID</th><th>Joined</th><th>Role</th><th id="role-action-heading">Permissions</th></tr></thead><tbody id="role-users-body"><tr><td colspan="5">Loading accounts…</td></tr></tbody></table></div>
+        <p class="small-print" id="role-edit-note">Only the OWNER can change roles. OWNER cannot be assigned or removed from this page.</p>
+      </section>
+      <div class="empty-state spacer-top"><strong>License administration:</strong> PRO license management will be connected separately to its authenticated licensing API. This role console does not generate license keys.</div>
+      <button id="admin-signout" class="button button-secondary spacer-top" type="button">Sign out</button>
+    </section>
+  </div></section>
+</main>
+<footer class="site-footer"><div class="container"><div class="footer-inner"><div><div class="footer-brand">ROBLOX ADBLOCKER</div><p class="footer-note">An independent community project. Not affiliated with, endorsed by, or sponsored by Roblox Corporation. Roblox is a trademark of its respective owner. Product capabilities are subject to compatibility testing.</p></div><div class="footer-links"><a data-route="download" href="../download/">Downloads</a><a data-route="pricing" href="../pricing/">Pricing</a><a data-route="activate" href="../activate/">Activation</a><a data-route="account" href="../account/">Account</a><a data-route="privacy" href="../privacy/">Privacy</a><a data-route="terms" href="../terms/">Terms</a></div></div><div class="footer-bottom">© <span data-year></span> ROBLOX ADBLOCKER. Independent third-party software.</div></div></footer>
+</body></html>
