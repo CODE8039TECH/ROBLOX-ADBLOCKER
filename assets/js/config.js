@@ -4,15 +4,12 @@
  * license signing secrets, or private API keys in this file.
  */
 window.RAB_CONFIG = {
-  // GitHub Pages project-site path.
+  // Required for this GitHub Pages project site:
+  // https://code8039tech.github.io/ROBLOX-ADBLOCKER/
   basePath: "/ROBLOX-ADBLOCKER",
 
-  // Add your deployed Cloudflare Worker URL here when the licensing backend is live.
+  // Configure these only after the backend and desktop releases exist.
   apiBaseUrl: "",
-
-  // Keep empty until the desktop app has a real GitHub Release with installers.
   githubReleasesUrl: "",
-
-  // Your actual GitHub repository; enables the Project repository / GitHub buttons.
   githubRepositoryUrl: "https://github.com/CODE8039TECH/ROBLOX-ADBLOCKER"
 };
