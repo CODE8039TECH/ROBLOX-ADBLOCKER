@@ -19,8 +19,6 @@
 .social-button:hover{background:#f9fbff;border-color:#b9c8ee}
 .provider-icon{width:19px;height:19px;display:inline-grid;place-items:center;font-weight:800;font-size:17px}
 
-.microsoft-icon{grid-template-columns:repeat(2,7px);grid-template-rows:repeat(2,7px);gap:2px}
-.microsoft-icon i:nth-child(1){background:#f25022}.microsoft-icon i:nth-child(2){background:#7fba00}.microsoft-icon i:nth-child(3){background:#00a4ef}.microsoft-icon i:nth-child(4){background:#ffb900}
 .auth-divider{display:flex;align-items:center;gap:13px;color:#8a94a6;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;margin:20px 0}
 .auth-divider:before,.auth-divider:after{content:'';height:1px;background:var(--line);flex:1}
 .account-submit{width:100%}
