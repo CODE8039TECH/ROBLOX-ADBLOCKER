@@ -4,12 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="License and account information for ROBLOX ADBLOCKER.">
+  <meta name="description" content="Create or sign in to your ROBLOX ADBLOCKER account.">
   <title>Account | ROBLOX ADBLOCKER</title>
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon-16.png">
+  <link rel="shortcut icon" href="../assets/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
   <link rel="stylesheet" href="../assets/css/style.css">
   <script src="../assets/js/config.js"></script>
   <script defer src="../assets/js/site.js"></script>
+  <script type="module" src="../assets/js/account.js"></script>
 </head>
 <body data-page="account">
 <header class="site-header"><div class="container header-inner">
@@ -17,6 +22,120 @@
   <button class="mobile-menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
   <nav class="site-nav" aria-label="Main navigation"><a data-route="home" href="../">Home</a><a data-route="download" href="../download/">Download</a><a data-route="pricing" href="../pricing/">Pricing</a><a data-route="activate" href="../activate/">Activate</a><a data-route="account" href="../account/">Account</a><a class="nav-cta" data-route="download" href="../download/">Get the app</a></nav>
 </div></header>
-<main><section class="page-hero"><div class="container"><span class="eyebrow">Account</span><h1>License information.</h1><p>The first version does not require an online user account. PRO access is tied to the installation that redeems its license.</p></div></section><section class="content-section"><div class="container"><div class="two-col"><article class="info-card"><div class="feature-icon">▣</div><h3>No web account needed</h3><p>There is no email/password account portal in this release. Your desktop app will manage its activation token locally and validate it with the licensing service.</p></article><article class="info-card"><div class="feature-icon">♙</div><h3>One installation</h3><p>A PRO license key can be successfully redeemed once. The original key is then invalid for further redemptions. Its activation token is bound to the installation identifier.</p></article></div><div class="notice spacer-top">If you reinstall Windows/Linux, reset the application data, or move to another device, the installation identifier may change. The v1 license system does not automatically transfer activations. Contact the project owner for support once an official support channel is published.</div><div class="spacer-top"><a class="button button-secondary" data-route="activate" href="../activate/">Read activation details</a></div></div></section></main>
-<footer class="site-footer"><div class="container"><div class="footer-inner"><div><div class="footer-brand">ROBLOX ADBLOCKER</div><p class="footer-note">An independent community project. Not affiliated with, endorsed by, or sponsored by Roblox Corporation. Roblox is a trademark of its respective owner. Product capabilities are subject to compatibility testing.</p></div><div class="footer-links"><a data-route="download" href="../download/">Downloads</a><a data-route="pricing" href="../pricing/">Pricing</a><a data-route="activate" href="../activate/">Activation</a><a data-route="account" href="../account/">Account</a><a data-route="privacy" href="../privacy/">Privacy</a><a data-route="terms" href="../terms/">Terms</a><a data-repository-link href="../download/">GitHub</a></div></div><div class="footer-bottom">© <span data-year></span> ROBLOX ADBLOCKER. Independent third-party software.</div></div></footer>
-</body></html>
+<main>
+  <section class="page-hero"><div class="container">
+    <span class="eyebrow">ROBLOX ADBLOCKER account</span>
+    <h1>Your account.<br><span class="gradient-text">Your settings.</span></h1>
+    <p>Create an account with your email and password, or continue with Google or Microsoft. Email confirmation may be required before your first sign-in.</p>
+  </div></section>
+
+  <section class="content-section account-section"><div class="container account-layout">
+    <section class="form-card account-card" aria-labelledby="account-form-title" id="auth-card">
+      <div class="account-card-heading">
+        <div>
+          <span class="eyebrow">Secure sign-in</span>
+          <h2 id="account-form-title">Create your account</h2>
+          <p class="muted" id="account-form-description">Join ROBLOX ADBLOCKER using your email address.</p>
+        </div>
+        <span class="account-shield" aria-hidden="true">✓</span>
+      </div>
+
+      <div class="auth-tabs" role="tablist" aria-label="Account action">
+        <button class="auth-tab is-active" id="tab-signup" type="button" role="tab" aria-selected="true" data-auth-mode="signup">Create account</button>
+        <button class="auth-tab" id="tab-login" type="button" role="tab" aria-selected="false" data-auth-mode="login">Sign in</button>
+      </div>
+
+      <div class="social-auth stack-sm" id="social-auth">
+        <button class="button button-secondary social-button" type="button" id="google-signin">
+          <span class="provider-icon google-icon" aria-hidden="true">G</span> Continue with Google
+        </button>
+        <button class="button button-secondary social-button" type="button" id="microsoft-signin">
+          <span class="provider-icon microsoft-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span> Continue with Microsoft
+        </button>
+      </div>
+
+      <div class="auth-divider"><span>or use email</span></div>
+
+      <form id="email-auth-form" novalidate>
+        <div class="form-row" id="display-name-row">
+          <label class="form-label" for="display-name">Display name</label>
+          <input class="form-input" id="display-name" name="displayName" type="text" autocomplete="name" maxlength="60" placeholder="How should we call you?">
+        </div>
+        <div class="form-row">
+          <label class="form-label" for="account-email">Email address</label>
+          <input class="form-input" id="account-email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required>
+        </div>
+        <div class="form-row">
+          <label class="form-label" for="account-password">Password</label>
+          <input class="form-input" id="account-password" name="password" type="password" autocomplete="new-password" minlength="8" maxlength="128" placeholder="At least 8 characters" required>
+          <p class="form-help" id="password-help">Use at least 8 characters. A unique password is recommended.</p>
+        </div>
+        <div class="form-row" id="confirm-password-row">
+          <label class="form-label" for="confirm-password">Confirm password</label>
+          <input class="form-input" id="confirm-password" name="confirmPassword" type="password" autocomplete="new-password" minlength="8" maxlength="128" placeholder="Enter your password again">
+        </div>
+        <button class="button button-primary account-submit" id="email-submit" type="submit">Create account</button>
+      </form>
+
+      <div class="account-extra-actions" id="login-extra-actions" hidden>
+        <button class="text-button" type="button" id="forgot-password">Forgot your password?</button>
+      </div>
+      <div class="form-message" id="auth-message" role="status" aria-live="polite" hidden></div>
+      <p class="small-print account-legal">By creating an account, you agree to our <a data-route="terms" href="../terms/">Terms</a> and acknowledge our <a data-route="privacy" href="../privacy/">Privacy Policy</a>.</p>
+      <div class="account-not-configured notice" id="auth-not-configured" hidden>
+        <strong>Authentication is not connected yet.</strong> The account page is ready, but real registration and sign-in require the Supabase project settings described in <code>SUPABASE_AUTH_SETUP.md</code>.
+      </div>
+    </section>
+
+    <section class="account-side stack" aria-label="Account benefits">
+      <article class="info-card account-benefit-card">
+        <div class="feature-icon">♙</div>
+        <h3>One account</h3>
+        <p>Use the same website account to access your profile and future product features.</p>
+      </article>
+      <article class="info-card account-benefit-card">
+        <div class="feature-icon">⌁</div>
+        <h3>Choose how to sign in</h3>
+        <p>Register with an email and password, or use your Google or Microsoft account.</p>
+      </article>
+      <article class="info-card account-benefit-card">
+        <div class="feature-icon">▣</div>
+        <h3>PRO licensing comes next</h3>
+        <p>Your website account will be the foundation for future license management. The existing one-time PRO key activation is not yet linked to user accounts.</p>
+      </article>
+      <div class="small-print">ROBLOX ADBLOCKER is an independent third-party project and is not affiliated with Roblox Corporation.</div>
+    </section>
+
+    <section class="form-card account-card account-session-card" id="account-session" hidden aria-labelledby="signed-in-title">
+      <span class="eyebrow">Signed in</span>
+      <h2 id="signed-in-title">Your account</h2>
+      <div class="account-profile-row">
+        <div class="account-avatar" id="profile-avatar">R</div>
+        <div><strong id="profile-name">Account</strong><p class="muted" id="profile-email"></p></div>
+      </div>
+      <div class="account-details">
+        <div><span>Sign-in method</span><strong id="profile-provider">—</strong></div>
+        <div><span>Member since</span><strong id="profile-created">—</strong></div>
+        <div><span>Account ID</span><code id="profile-id">—</code></div>
+      </div>
+      <div class="form-message info" id="account-session-note">You are signed in. License management will be connected in a later update.</div>
+      <button class="button button-secondary account-submit spacer-top" type="button" id="signout-button">Sign out</button>
+      <div class="form-message" id="signout-message" role="status" aria-live="polite" hidden></div>
+    </section>
+
+    <section class="form-card account-card account-recovery-card" id="password-recovery" hidden aria-labelledby="recovery-title">
+      <span class="eyebrow">Password recovery</span>
+      <h2 id="recovery-title">Choose a new password</h2>
+      <p class="muted">Enter a new password for your account.</p>
+      <form id="recovery-form">
+        <div class="form-row"><label class="form-label" for="new-password">New password</label><input class="form-input" id="new-password" type="password" autocomplete="new-password" minlength="8" maxlength="128" required></div>
+        <div class="form-row"><label class="form-label" for="new-password-confirm">Confirm new password</label><input class="form-input" id="new-password-confirm" type="password" autocomplete="new-password" minlength="8" maxlength="128" required></div>
+        <button class="button button-primary account-submit" type="submit" id="save-password-button">Update password</button>
+      </form>
+      <div class="form-message" id="recovery-message" role="status" aria-live="polite" hidden></div>
+    </section>
+  </div></section>
+</main>
+<footer class="site-footer"><div class="container"><div class="footer-inner"><div><div class="footer-brand">ROBLOX ADBLOCKER</div><p class="footer-note">An independent community project. Not affiliated with, endorsed by, or sponsored by Roblox Corporation. Roblox is a trademark of its respective owner. Product capabilities are subject to compatibility testing.</p></div><div class="footer-links"><a data-route="download" href="../download/">Downloads</a><a data-route="pricing" href="../pricing/">Pricing</a><a data-route="activate" href="../activate/">Activation</a><a data-route="account" href="../account/">Account</a><a data-route="privacy" href="../privacy/">Privacy</a><a data-route="terms" href="../terms/">Terms</a></div></div><div class="footer-bottom">© <span data-year></span> ROBLOX ADBLOCKER. Independent third-party software.</div></div></footer>
+</body>
+</html>

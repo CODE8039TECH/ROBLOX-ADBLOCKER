@@ -1,15 +1,20 @@
 /*
  * Public website configuration.
- * These values are safe to publish. NEVER put admin tokens, database credentials,
- * license signing secrets, or private API keys in this file.
+ * Safe to publish: Supabase URL + publishable/anon key are public client values.
+ * NEVER put a Supabase service_role key, database password, OAuth client secret,
+ * Cloudflare admin token, or license-signing secret in this file.
  */
 window.RAB_CONFIG = {
-  // Required for this GitHub Pages project site:
-  // https://code8039tech.github.io/ROBLOX-ADBLOCKER/
+  // GitHub Pages project-site path.
   basePath: "/ROBLOX-ADBLOCKER",
 
-  // Configure these only after the backend and desktop releases exist.
+  // Cloudflare license API (configure separately when deployed).
   apiBaseUrl: "",
   githubReleasesUrl: "",
-  githubRepositoryUrl: "https://github.com/CODE8039TECH/ROBLOX-ADBLOCKER"
+  githubRepositoryUrl: "https://github.com/CODE8039TECH/ROBLOX-ADBLOCKER",
+
+  // Supabase Auth: paste your Project URL and publishable key (or legacy anon key).
+  // Leave blank until the Supabase project and OAuth providers are configured.
+  supabaseUrl: "",
+  supabasePublishableKey: ""
 };
