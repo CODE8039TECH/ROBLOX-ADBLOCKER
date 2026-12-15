@@ -1,6 +1,9 @@
 /* Public browser configuration. Only Supabase URL and publishable key belong here. */
 window.RAB_CONFIG = {
   basePath: "/ROBLOX-ADBLOCKER",
+  // Always send Supabase email confirmations to the published GitHub Pages site.
+  // This prevents local preview servers from generating localhost confirmation links.
+  siteUrl: "https://code8039tech.github.io/ROBLOX-ADBLOCKER",
   apiBaseUrl: "",
   githubReleasesUrl: "https://github.com/CODE8039TECH/ROBLOX-ADBLOCKER/releases",
   githubRepositoryUrl: "https://github.com/CODE8039TECH/ROBLOX-ADBLOCKER",

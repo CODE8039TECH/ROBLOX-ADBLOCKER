@@ -64,6 +64,12 @@
   };
 
   const accountRedirectUrl = () => {
+    // Use the canonical production URL for auth emails, even when the page is
+    // opened through localhost during local development.
+    const configuredSiteUrl = String(config.siteUrl || "").trim().replace(/\/+$/, "");
+    if (configuredSiteUrl) return `${configuredSiteUrl}/account/`;
+
+    // Fallback for environments that intentionally do not set siteUrl.
     const base = String(config.basePath || "").replace(/\/$/, "");
     return `${window.location.origin}${base}/account/`;
   };
@@ -298,8 +304,14 @@
 
     const callbackParams = new URLSearchParams(window.location.search);
     const callbackHash = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+    const callbackErrorCode = callbackParams.get("error_code") || callbackHash.get("error_code");
     const callbackError = callbackParams.get("error_description") || callbackHash.get("error_description") || callbackParams.get("error") || callbackHash.get("error");
-    if (callbackError && !data.session?.user) setMessage(authMessage, callbackError, "error");
+    if (callbackError && !data.session?.user) {
+      const message = callbackErrorCode === "otp_expired"
+        ? "This confirmation link has expired or was already used. Request a fresh confirmation email and open the newest link only once. If it redirects to localhost, check the Supabase Site URL and Redirect URLs."
+        : callbackError;
+      setMessage(authMessage, message, "error");
+    }
   } catch (error) {
     setMessage(authMessage, `Could not initialize account services: ${friendlyError(error)}`, "error");
   }
