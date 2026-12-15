@@ -6,7 +6,7 @@
 window.RAB_CONFIG = {
   // For a GitHub Pages project site, set this to "/REPOSITORY-NAME".
   // For a custom domain or username.github.io site, leave it as an empty string.
-  basePath: "",
+  basePath: "/ROBLOX-ADBLOCKER",
 
   // Set this to your deployed Cloudflare Worker URL, e.g. https://rab-api.example.workers.dev
   // Leave empty while the backend is not deployed.
