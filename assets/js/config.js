@@ -7,6 +7,6 @@ window.RAB_CONFIG = {
 
   // Add your Supabase Project URL and Publishable key here after creating the project.
   // Never put OAuth client secrets or a Supabase service_role/secret key in this file.
-  supabaseUrl: "",
-  supabasePublishableKey: ""
+  supabaseUrl: "https://voiijrbzfeilrttohopn.supabase.co",
+  supabasePublishableKey: "sb_publishable_mrfvWLgUE0jzw4RF-siOfQ_Zadu9VSw"
 };
