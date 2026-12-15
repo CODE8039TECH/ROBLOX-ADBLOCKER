@@ -26,7 +26,7 @@
   <section class="page-hero"><div class="container">
     <span class="eyebrow">ROBLOX ADBLOCKER account</span>
     <h1>Your account.<br><span class="gradient-text">Your settings.</span></h1>
-    <p>Create an account with your email and password, or continue with Google or Microsoft. Email confirmation may be required before your first sign-in.</p>
+    <p>Create an account with your email, a unique username, and a password. You can sign in later with either your email or username.</p>
   </div></section>
 
   <section class="content-section account-section"><div class="container account-layout">
@@ -35,7 +35,7 @@
         <div>
           <span class="eyebrow">Secure sign-in</span>
           <h2 id="account-form-title">Create your account</h2>
-          <p class="muted" id="account-form-description">Join ROBLOX ADBLOCKER using your email address.</p>
+          <p class="muted" id="account-form-description">Choose a username and create an account with your email address.</p>
         </div>
         <span class="account-shield" aria-hidden="true">✓</span>
       </div>
@@ -45,25 +45,17 @@
         <button class="auth-tab" id="tab-login" type="button" role="tab" aria-selected="false" data-auth-mode="login">Sign in</button>
       </div>
 
-      <div class="social-auth stack-sm" id="social-auth">
-        <button class="button button-secondary social-button" type="button" id="google-signin">
-          <span class="provider-icon google-icon" aria-hidden="true">G</span> Continue with Google
-        </button>
-        <button class="button button-secondary social-button" type="button" id="microsoft-signin">
-          <span class="provider-icon microsoft-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span> Continue with Microsoft
-        </button>
-      </div>
 
-      <div class="auth-divider"><span>or use email</span></div>
-
-      <form id="email-auth-form" novalidate>
-        <div class="form-row" id="display-name-row">
-          <label class="form-label" for="display-name">Display name</label>
-          <input class="form-input" id="display-name" name="displayName" type="text" autocomplete="name" maxlength="60" placeholder="How should we call you?">
+      <form id="email-auth-form">
+        <div class="form-row" id="username-row">
+          <label class="form-label" for="account-username">Username</label>
+          <input class="form-input" id="account-username" name="username" type="text" autocomplete="username" minlength="3" maxlength="20" pattern="[A-Za-z0-9_]{3,20}" placeholder="Choose a username" required>
+          <p class="form-help">3–20 characters. Use letters, numbers, and underscores only. Usernames are unique.</p>
         </div>
         <div class="form-row">
-          <label class="form-label" for="account-email">Email address</label>
-          <input class="form-input" id="account-email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required>
+          <label class="form-label" id="identifier-label" for="account-identifier">Email address</label>
+          <input class="form-input" id="account-identifier" name="identifier" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required>
+          <p class="form-help" id="identifier-help" hidden>Enter the email address or username linked to your account.</p>
         </div>
         <div class="form-row">
           <label class="form-label" for="account-password">Password</label>
@@ -74,6 +66,17 @@
           <label class="form-label" for="confirm-password">Confirm password</label>
           <input class="form-input" id="confirm-password" name="confirmPassword" type="password" autocomplete="new-password" minlength="8" maxlength="128" placeholder="Enter your password again">
         </div>
+        <div class="legal-consent" id="legal-consent" aria-describedby="legal-consent-help">
+          <label class="legal-consent-item" for="privacy-consent">
+            <input id="privacy-consent" name="privacyConsent" type="checkbox" required>
+            <span>I have read and acknowledge the <a data-route="privacy" href="../privacy/">Privacy Policy</a>.</span>
+          </label>
+          <label class="legal-consent-item" for="terms-consent">
+            <input id="terms-consent" name="termsConsent" type="checkbox" required>
+            <span>I agree to the <a data-route="terms" href="../terms/">Terms of Service</a>.</span>
+          </label>
+          <p class="form-help" id="legal-consent-help">Both boxes are required to create an account.</p>
+        </div>
         <button class="button button-primary account-submit" id="email-submit" type="submit">Create account</button>
       </form>
 
@@ -81,9 +84,9 @@
         <button class="text-button" type="button" id="forgot-password">Forgot your password?</button>
       </div>
       <div class="form-message" id="auth-message" role="status" aria-live="polite" hidden></div>
-      <p class="small-print account-legal">By creating an account, you agree to our <a data-route="terms" href="../terms/">Terms</a> and acknowledge our <a data-route="privacy" href="../privacy/">Privacy Policy</a>.</p>
+      <p class="small-print account-legal">Your choices are recorded with your account sign-up details. You can review the <a data-route="terms" href="../terms/">Terms of Service</a> and <a data-route="privacy" href="../privacy/">Privacy Policy</a> before accepting.</p>
       <div class="account-not-configured notice" id="auth-not-configured" hidden>
-        <strong>Authentication is not connected yet.</strong> The account page is ready, but real registration and sign-in require the Supabase project settings described in <code>SUPABASE_AUTH_SETUP.md</code>.
+        <strong>Account service not connected yet.</strong> Registration and sign-in become available after the owner connects Supabase and deploys the private username sign-in function. Your password is not saved by this page.
       </div>
     </section>
 
@@ -91,17 +94,17 @@
       <article class="info-card account-benefit-card">
         <div class="feature-icon">♙</div>
         <h3>One account</h3>
-        <p>Use the same website account to access your profile and future product features.</p>
+        <p>The website and the future desktop app will use the same account service, so you will not need a separate app account.</p>
       </article>
       <article class="info-card account-benefit-card">
         <div class="feature-icon">⌁</div>
         <h3>Choose how to sign in</h3>
-        <p>Register with an email and password, or use your Google or Microsoft account.</p>
+        <p>Register with an email address, a unique username, and a password. Sign in with either your email address or username.</p>
       </article>
       <article class="info-card account-benefit-card">
         <div class="feature-icon">▣</div>
         <h3>PRO licensing comes next</h3>
-        <p>Your website account will be the foundation for future license management. The existing one-time PRO key activation is not yet linked to user accounts.</p>
+        <p>Your website account will be the foundation for future license management. Once the desktop app is built, it will sign in against this same account service. PRO license ownership will be linked to your account separately.</p>
       </article>
       <div class="small-print">ROBLOX ADBLOCKER is an independent third-party project and is not affiliated with Roblox Corporation.</div>
     </section>
@@ -118,7 +121,7 @@
         <div><span>Member since</span><strong id="profile-created">—</strong></div>
         <div><span>Account ID</span><code id="profile-id">—</code></div>
       </div>
-      <div class="form-message info" id="account-session-note">You are signed in. License management will be connected in a later update.</div>
+      <div class="form-message info" id="account-session-note">You are signed in. The future desktop app will use this same account service, so you will not need a separate app account. PRO license ownership will be linked separately.</div>
       <button class="button button-secondary account-submit spacer-top" type="button" id="signout-button">Sign out</button>
       <div class="form-message" id="signout-message" role="status" aria-live="polite" hidden></div>
     </section>

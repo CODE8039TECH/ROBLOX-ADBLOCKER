@@ -1,6 +1,11 @@
 (() => {
   const config = window.RAB_CONFIG || {};
-  const cleanBase = String(config.basePath || "").replace(/\/$/, "");
+  // This is a GitHub Pages project site, so retain its repository path even if
+  // an older cached config.js is served briefly after deployment.
+  const configuredBase = String(config.basePath || "").trim();
+  const inferredProjectBase = window.location.hostname.endsWith("github.io") &&
+    window.location.pathname.startsWith("/ROBLOX-ADBLOCKER/") ? "/ROBLOX-ADBLOCKER" : "";
+  const cleanBase = (configuredBase || inferredProjectBase).replace(/\/$/, "");
   const routeMap = {
     home: "/",
     download: "/download/",
@@ -25,19 +30,16 @@
   });
 
   document.querySelectorAll("[data-release-link]").forEach((link) => {
-    if (hasReleases()) {
-      link.href = config.githubReleasesUrl;
-      link.classList.remove("is-disabled");
-      link.removeAttribute("aria-disabled");
-      link.removeAttribute("tabindex");
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-    } else {
-      link.href = routeUrl("download");
-      link.classList.add("is-disabled");
-      link.setAttribute("aria-disabled", "true");
-      link.setAttribute("tabindex", "-1");
-    }
+    const repoUrl = String(config.githubRepositoryUrl || "https://github.com/CODE8039TECH/ROBLOX-ADBLOCKER").replace(/\/$/, "");
+    const releasesUrl = String(config.githubReleasesUrl || `${repoUrl}/releases`).trim();
+    // The release page always exists as a destination, even before binaries are published.
+    // Do not render a fake/disabled download button when no installer exists.
+    link.href = releasesUrl;
+    link.classList.remove("is-disabled");
+    link.removeAttribute("aria-disabled");
+    link.removeAttribute("tabindex");
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
   });
 
   document.querySelectorAll("[data-repository-link]").forEach((link) => {

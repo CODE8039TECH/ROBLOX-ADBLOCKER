@@ -18,7 +18,7 @@
 .social-button{width:100%;background:#fff;color:#202938;border-color:#dfe4ec;min-height:47px}
 .social-button:hover{background:#f9fbff;border-color:#b9c8ee}
 .provider-icon{width:19px;height:19px;display:inline-grid;place-items:center;font-weight:800;font-size:17px}
-.google-icon{font-family:Arial,sans-serif;background:conic-gradient(from -45deg,#4285f4 0 25%,#34a853 0 50%,#fbbc05 0 75%,#ea4335 0);color:transparent;background-clip:text;-webkit-background-clip:text}
+
 .microsoft-icon{grid-template-columns:repeat(2,7px);grid-template-rows:repeat(2,7px);gap:2px}
 .microsoft-icon i:nth-child(1){background:#f25022}.microsoft-icon i:nth-child(2){background:#7fba00}.microsoft-icon i:nth-child(3){background:#00a4ef}.microsoft-icon i:nth-child(4){background:#ffb900}
 .auth-divider{display:flex;align-items:center;gap:13px;color:#8a94a6;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;margin:20px 0}
@@ -46,3 +46,11 @@
 .account-session-card .account-submit,.account-recovery-card .account-submit{max-width:230px}
 @media(max-width:900px){.account-layout{grid-template-columns:1fr}.account-side{grid-template-columns:1fr 1fr}.account-side>.small-print{grid-column:1/-1}}
 @media(max-width:700px){.account-card{padding:21px}.account-side{grid-template-columns:1fr}.account-side>.small-print{grid-column:auto}.account-card-heading h2,.account-session-card h2,.account-recovery-card h2{font-size:24px}}
+
+/* Required Privacy Policy and Terms acceptance on account creation */
+.legal-consent{display:grid;gap:12px;padding:15px 16px;margin:4px 0 18px;border:1px solid var(--line);border-radius:13px;background:#fbfcff}
+.legal-consent-item{display:flex;align-items:flex-start;gap:11px;color:var(--ink);font-size:13px;line-height:1.55;cursor:pointer}
+.legal-consent-item input[type="checkbox"]{width:17px;height:17px;flex:0 0 17px;margin:1px 0 0;accent-color:var(--blue);cursor:pointer}
+.legal-consent-item a{color:#315bc7;font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.legal-consent-item a:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:2px}
+.legal-consent .form-help{margin:0;padding-left:28px;line-height:1.55}
